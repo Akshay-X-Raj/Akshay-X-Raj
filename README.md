@@ -20,13 +20,10 @@ Currently open to internships in **systems programming**, **backend infrastructu
 
 ---
 
-#### ⚡ [ZeroRPC](https://github.com/Akshay-X-Raj/ZeroRPC) &nbsp;·&nbsp; `C++` `Linux` `Systems`
-
-Unified RPC interface over 4 transports — Unix sockets, TCP, pipes, and POSIX shared memory — letting callers switch transports without changing application code.
-
-- Profiled all transports with **RDTSC hardware counters**: shared memory dominated at every latency percentile, demonstrating that eliminating kernel-mediated copies is the critical factor in IPC performance
-- Used **futex primitives** to minimise kernel round-trips on the shared memory path
-- Shipped a **Dear ImGui + SDL2 + OpenGL** dashboard that sends live RPC calls and renders per-request latency histograms in real time; exports full run logs to CSV
+#### ⚡ [ZeroRPC](https://github.com/Akshay-X-Raj/ZeroRPC)
+- Built a Linux C++17 IPC benchmarking suite comparing **POSIX shared memory + raw `futex`** RPC against Unix domain sockets, loopback TCP, and named pipes (FIFOs).
+- Implemented cycle-accurate latency measurement using **`rdtscp`** calibrated to TSC frequency, reporting p50 / p90 / p99 / max latency and throughput.
+- Built an interactive **Dear ImGui + SDL2** dashboard to run live benchmarks, visualize latency distributions, and export timestamped run logs.
 
 `futex` `POSIX shared memory` `RDTSC profiling` `Dear ImGui` `TCP / Unix sockets`
 
@@ -43,7 +40,7 @@ Production-deployed issue tracker with a strict 5-state lifecycle enforced at th
 
 ---
 
-#### 🛡️ [Ransomware Detection](https://github.com/Akshay-X-Raj/Ransomeware_tool) &nbsp;·&nbsp; `Python` `scikit-learn` `Linux`
+#### 🛡️ [Ransomware Detection](https://github.com/Akshay-X-Raj/Ransomware_tool) &nbsp;·&nbsp; `Python` `scikit-learn` `Linux`
 
 End-to-end autonomous containment pipeline: on consecutive high-confidence detections, the system isolates the host from the network, terminates the offending process, and backs up critical files — no human intervention required.
 
